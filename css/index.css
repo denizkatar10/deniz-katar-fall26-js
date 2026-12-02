@@ -163,3 +163,107 @@ footer {
   font-size: 13px;
   text-align: center;
 }
+
+/* Message Form */
+#leave-message label {
+  font-weight: bold;
+  font-size: 14px;
+}
+
+#leave-message input,
+#leave-message textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #dddddd;
+  font-family: inherit;
+  font-size: 15px;
+  box-sizing: border-box;
+  margin-top: 4px;
+  margin-bottom: 10px;
+}
+
+#leave-message textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+#leave-message button[type="submit"] {
+  background-color: #1b4965;
+  color: #ffffff;
+  border: none;
+  padding: 12px 28px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#leave-message button[type="submit"]:hover {
+  background-color: #e09f3e;
+  color: #1b4965;
+}
+
+/* Messages list */
+#messages ul {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+}
+
+#messages li {
+  background-color: #f4f1ea;
+  border-left: 4px solid #1b4965;
+  padding: 12px;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+#messages li a {
+  color: #1b4965;
+  font-weight: bold;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+#messages li a:hover {
+  color: #e09f3e;
+}
+
+#messages li span {
+  flex: 1;
+}
+
+#messages li button {
+  background-color: #cc0000;
+  color: #ffffff;
+  border: none;
+  padding: 6px 14px;
+  cursor: pointer;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+#messages li button:hover {
+  background-color: #990000;
+}
+
+/* Mobile: larger tap targets on form fields */
+@media (max-width: 600px) {
+  #leave-message input,
+  #leave-message textarea {
+    padding: 14px;
+    font-size: 16px;
+  }
+
+  #leave-message button[type="submit"] {
+    width: 100%;
+    padding: 16px;
+    font-size: 16px;
+  }
+
+  #messages li button {
+    padding: 10px 16px;
+    font-size: 14px;
+  }
+}

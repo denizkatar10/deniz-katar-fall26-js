@@ -18,4 +18,42 @@ document.addEventListener('DOMContentLoaded', () => {
         skill.innerText = skills[i];
         skillsList.appendChild(skill);
     }
+
+    const messagesSection = document.querySelector('#messages');
+    messagesSection.style.display = 'none';
+
+    const messageForm = document.querySelector('[name="leave_message"]');
+    messageForm.addEventListener('submit', (event) => {
+        event.preventDefault();
+
+        const usersName = event.target.usersName.value;
+        const usersEmail = event.target.usersEmail.value;
+        const usersMessage = event.target.usersMessage.value;
+
+        console.log(usersName, usersEmail, usersMessage);
+
+        const messageSection = document.querySelector('#messages');
+        const messageList = messageSection.querySelector('ul');
+
+        const newMessage = document.createElement('li');
+        newMessage.innerHTML = `<a href="mailto:${usersEmail}">${usersName}</a><span>${usersMessage}</span>`;
+
+        const removeButton = document.createElement('button');
+        removeButton.innerText = 'remove';
+        removeButton.type = 'button';
+        removeButton.addEventListener('click', () => {
+            const entry = removeButton.parentNode;
+            entry.remove();
+            if (messageList.children.length === 0) {
+                messageSection.style.display = 'none';
+            }
+        });
+
+        newMessage.appendChild(removeButton);
+        messageList.appendChild(newMessage);
+
+        messageSection.style.display = 'block';
+
+        messageForm.reset();
+    });
 });
