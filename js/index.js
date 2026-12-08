@@ -56,4 +56,23 @@ document.addEventListener('DOMContentLoaded', () => {
 
         messageForm.reset();
     });
+
+    fetch('https://api.github.com/users/denizkatar10/repos')
+        .then(response => response.json())
+        .then(repositories => {
+            console.log(repositories);
+
+            const projectSection = document.querySelector('#Projects');
+            const projectList = projectSection.querySelector('ul');
+
+            for (let i = 0; i < repositories.length; i++) {
+                const project = document.createElement('li');
+                project.innerText = repositories[i].name;
+                projectList.appendChild(project);
+            }
+        })
+        .catch(error => {
+            const projectSection = document.querySelector('#Projects');
+            projectSection.innerHTML += `<p class="error">Could not load projects: ${error.message}</p>`;
+        });
 });
