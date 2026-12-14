@@ -139,6 +139,31 @@ section {
   padding: 8px 12px;
 }
 
+/* Projects */
+#projects-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+#projects-list li {
+  background-color: #f4f1ea;
+  border-left: 4px solid #1b4965;
+  padding: 8px 14px;
+  font-size: 14px;
+}
+
+.error {
+  color: #cc0000;
+  font-size: 14px;
+}
+
+@media (max-width: 600px) {
+  #projects-list {
+    flex-direction: column;
+  }
+}
+
 /* Connect */
 .connect-links {
   display: flex;
