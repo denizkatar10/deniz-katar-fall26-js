@@ -1,0 +1,57 @@
+/* Dog Explorer page */
+
+#api-display {
+    min-height: 300px;
+}
+
+.loading {
+    color: #777777;
+    font-style: italic;
+}
+
+#dog-photo {
+    display: block;
+    max-width: 100%;
+    max-height: 450px;
+    margin: 0 auto;
+    border: 3px solid #1b4965;
+}
+
+.breed-list {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.breed-list li {
+    background-color: #f4f1ea;
+    border-left: 4px solid #1b4965;
+    padding: 8px 14px;
+    font-size: 14px;
+    text-transform: capitalize;
+}
+
+.api-nav-btn.active {
+    background-color: #e09f3e;
+    color: #1b4965;
+}
+
+#refresh-btn {
+    display: block;
+    margin: 16px auto 0;
+    background-color: #1b4965;
+    color: #ffffff;
+    border: none;
+    padding: 10px 24px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#refresh-btn:hover {
+    background-color: #e09f3e;
+    color: #1b4965;
+}
