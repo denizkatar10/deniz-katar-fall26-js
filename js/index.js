@@ -58,9 +58,16 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     fetch('https://api.github.com/users/denizkatar10/repos')
-        .then(response => response.json())
+        .then(response => {
+            if (!response.ok) {
+                throw new Error(`Request failed: ${response.status}`);
+            }
+            return response.json();
+        })
         .then(repositories => {
-            console.log(repositories);
+            if (!Array.isArray(repositories)) {
+                throw new Error('Unexpected response format');
+            }
 
             const projectSection = document.querySelector('#Projects');
             const projectList = projectSection.querySelector('ul');
