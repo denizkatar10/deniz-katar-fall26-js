@@ -1,4 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
+    // Add the copyright notice to the footer.
     const footerElement = document.createElement('footer');
     document.body.appendChild(footerElement);
 
@@ -9,6 +10,7 @@ document.addEventListener('DOMContentLoaded', () => {
     copyright.innerHTML = `© Deniz Katar ${thisYear}`;
     footer.appendChild(copyright);
 
+    // Build the skills list from the skills array.
     const skills = ['JavaScript', 'HTML', 'CSS', 'Java', 'Selenium', 'Git'];
     const skillsSection = document.querySelector('#Skills');
     const skillsList = skillsSection.querySelector('ul');
@@ -19,6 +21,7 @@ document.addEventListener('DOMContentLoaded', () => {
         skillsList.appendChild(skill);
     }
 
+    // Handle message submissions and removals.
     const messagesSection = document.querySelector('#messages');
     messagesSection.style.display = 'none';
 
@@ -57,6 +60,7 @@ document.addEventListener('DOMContentLoaded', () => {
         messageForm.reset();
     });
 
+    // Fetch GitHub repositories and display their names in the projects section.
     fetch('https://api.github.com/users/denizkatar10/repos')
         .then(response => {
             if (!response.ok) {
